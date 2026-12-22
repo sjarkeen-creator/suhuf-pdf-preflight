@@ -1,4 +1,8 @@
-# SUHUF-PDF-PREFLIGHT-001
+# Suhuf PDF Preflight v1.1.0
+
+Experimental local PDF print-readiness checker by Suhuf Printing & Publishing. Checks page geometry, fonts, image resolution, color spaces and bleed. Install Node.js, run `npm install`, then `npm start` and open http://127.0.0.1:4173. For a standalone HTML build, run `npm run build:standalone`. Use locally only; this is not a production web server or a substitute for professional prepress approval. Private reference PDFs are excluded, so some regression tests may require unavailable fixtures. Contributions using synthetic test files are welcome.
+
+License: Apache-2.0. Third-party libraries retain their licenses; Suhuf branding is not licensed for endorsement.
 
 أداة مستقلة لفحص جاهزية ملفات PDF للطباعة ضمن **Suhuf Free Tools**، تعمل محلياً 100% دون رفع أي ملفات إلى الإنترنت ودون تعديل الملفات الأصلية.
 
@@ -22,7 +26,7 @@
 5. **تصنيف دور الصورة**: الصور الأساسية (أكبر من 25 مم طباعياً وليست قناعاً) تخضع لحدود DPI كاملة، أما الصور الزخرفية الصغيرة والأقنعة (ImageMask) فتُسجَّل ملاحظة `IMAGE_DECORATIVE_QUALITY` (شدتها `info`، لا تؤثر على النتيجة الإجمالية ولا تُخفى من التقرير).
 6. **سياسة النزف الذكية (`bleedPolicy: 'auto' | 'always'`)**: يُحسب إطار المحتوى المرسوم فعلياً على الصفحة؛ فإذا لم تصل العناصر إلى حافة القص تُسجَّل ملاحظة `BLEED_NOT_REQUIRED` فقط وتكون حالة النزف `pass` حتى لو غابت `/TrimBox` و`/BleedBox`. إذا وصل المحتوى للحافة أو طُرحت `bleedPolicy: 'always'` يعود الفحص الصارم: `INSUFFICIENT_BLEED` خطأ، وغياب الصناديق تحذير. **تطابق `/TrimBox` مع `/BleedBox` ليس خطأً بحد ذاته**؛ الحكم يعتمد على هل يصل المحتوى المطبوع المرئي فعلاً إلى حافة القص.
 7. **شدة جديدة `info`**: ملاحظات لا تُحوِّل حالة الملف إلى تحذير أو خطأ ولا تزال ظاهرة في التقرير وJSON.
-8. **إصلاح رفض النزف الخاطئ (الكتاب المرجعي «كيف تكون بخير 13.pdf»)**: كان المفسّر السابق يقدّر عرض كل حرف بـ 0.5em بدل قراءة عرض الحرف الحقيقي من الخط (`Widths` / `W` / `DW`)، ويجمع نصوص `TJ` دون تقديم مصفوفة النص بين المقاطع، ويتجاهل تحجيم `Tm` عند `Td` و`TJ`؛ فبدت النصوص العربية العادية وكأنها تتجاوز حافة الصفحة (مثلاً الصفحة 80: `maxX ≈ 641pt` على صفحة عرضها `368.5pt`). الآن يُحسب إطار النص من عروض الحروف الفعلية مع تطبيق `Tm`/`Tlm`/`Td`/`TJ`/`Tz`/`Tc`/`Tw`/`Ts` بشكل صحيح، وتُطبَّق آلة الرسم:
+8. **إصلاح رفض النزف الخاطئ (ملف الاختبار المرجعي)**: كان المفسّر السابق يقدّر عرض كل حرف بـ 0.5em بدل قراءة عرض الحرف الحقيقي من الخط (`Widths` / `W` / `DW`)، ويجمع نصوص `TJ` دون تقديم مصفوفة النص بين المقاطع، ويتجاهل تحجيم `Tm` عند `Td` و`TJ`؛ فبدت النصوص العربية العادية وكأنها تتجاوز حافة الصفحة (مثلاً الصفحة 80: `maxX ≈ 641pt` على صفحة عرضها `368.5pt`). الآن يُحسب إطار النص من عروض الحروف الفعلية مع تطبيق `Tm`/`Tlm`/`Td`/`TJ`/`Tz`/`Tc`/`Tw`/`Ts` بشكل صحيح، وتُطبَّق آلة الرسم:
    - **التحويلات الهندسية**: `q/Q/cm/Do` وForm XObjects (بما فيها ترتيب `CTM × FormMatrix` الصحيح) والنصوص عبر `CTM × Tm`.
    - **القص (Clipping)**: `W/W* ... n` تحصر المحتوى المرسوم في منطقة القص، ويُستبعد ما يقع خارج صفحة الوسائط/المنطقة المرئية.
    - **العناصر غير المرئية**: نص `Tr 3` غير المرئي، والشفافية الصفرية (`ca`/`CA = 0` عبر `ExtGState gs`)، والتعبئة/التحديد الأبيض الخالص الخالي من الحبر (`DeviceGray/RGB/CMYK`)، والشفافية الصفرية للنصوص والمسارات والصور.
@@ -57,22 +61,22 @@
 
 ### إعادة البناء
 ```powershell
-cd d:\Suhuf-AI-Test\suhuf-pdf-preflight
+cd suhuf-pdf-preflight
 npm.cmd install
 npm.cmd run build:standalone
 ```
 ### سيرفر التطوير
 ```powershell
-cd d:\Suhuf-AI-Test\suhuf-pdf-preflight
+cd suhuf-pdf-preflight
 npm.cmd start
 ```
 ثم افتح المتصفح على: `http://127.0.0.1:4173`
 
 ## تشغيل الاختبارات الآلية
 ```powershell
-cd d:\Suhuf-AI-Test\suhuf-pdf-preflight
-npm.cmd test                 # 23 اختباراً لمحرك الفحص (Node) منها اختبار انحدار للملف المرجعي «كيف تكون بخير 13.pdf»
+cd suhuf-pdf-preflight
+npm.cmd test                 # 23 اختباراً لمحرك الفحص (Node) منها اختبار انحدار لملف مرجعي غير مرفق
 npm.cmd run test:standalone  # اختبار المتصفح الحقيقي للملف المستقل عبر file:// (Chrome، شبكة مقطوعة)
 npm.cmd run test:all         # الكل: توليد + اختبار المحرك + البناء + اختبار المتصفح
 ```
-الملف المرجعي محفوظ داخل المستودع في `tests/reference/kayfa-takun-bikhayr-13.pdf` لمنع تكرار الخطأ مستقبلاً (120 صفحة، `TrimBox = BleedBox`، المحتوى داخل هوامش القص). اختبار المتصفح يدعم أيضاً `--browser=edge` و`--headed`.
+ملفات PDF المرجعية الخاصة غير مرفقة بالإصدار العام. بعض اختبارات الانحدار تحتاج إليها، ولذلك قد لا تعمل جميع الاختبارات من نسخة عامة نظيفة. اختبار المتصفح يدعم أيضاً `--browser=edge` و`--headed`.
