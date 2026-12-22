@@ -1,0 +1,24 @@
+{
+  "name": "suhuf-pdf-preflight",
+  "version": "1.1.0",
+  "description": "SUHUF-PDF-PREFLIGHT-001 - Local PDF Print Preflight Tool (Suhuf Free Tools)",
+  "type": "module",
+  "main": "src/preflight-engine.mjs",
+  "scripts": {
+    "start": "node server.js",
+    "generate-fixtures": "node tests/generate-fixtures.mjs",
+    "test": "node tests/generate-fixtures.mjs && node --test tests/preflight.test.mjs",
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "test:standalone": "node tests/standalone-browser.test.mjs --browser=chrome",
+    "test:all": "npm.cmd test && npm.cmd run build:standalone && npm.cmd run test:standalone"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
