@@ -94,3 +94,7 @@ Apache-2.0. See [LICENSE](LICENSE). Third-party libraries retain their respectiv
 ## Türkçe
 
 Baskı öncesi PDF dosyalarını kontrol eden ve olası sorunları bildiren araç. Nihai profesyonel kontrolün yerini tutmaz.
+
+## Screenshot
+
+![suhuf-pdf-preflight interface](ChatGPT%20Image%20Dec%2022%2C%202026%2C%2008_11_13%20PM.png)
