@@ -86,3 +86,11 @@ Bug reports, reproducible synthetic test cases, translations and pull requests a
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE). Third-party libraries retain their respective licenses. Suhuf branding is not licensed for endorsement.
+
+## العربية
+
+أداة لفحص ملفات PDF قبل الطباعة والتنبيه إلى المشكلات المحتملة. لا تغني عن الفحص المهني النهائي.
+
+## Türkçe
+
+Baskı öncesi PDF dosyalarını kontrol eden ve olası sorunları bildiren araç. Nihai profesyonel kontrolün yerini tutmaz.
