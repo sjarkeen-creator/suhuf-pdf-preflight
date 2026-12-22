@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suhuf PDF Preflight — فحص جاهزية الطباعة</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">SUHUF</div>
+        <div>
+          <h1 id="brandTitle">أداة صحف لفحص جاهزية PDF للطباعة</h1>
+          <p id="brandSub" class="muted">Suhuf Free Tools — فحص طباعي فوري ومحلي بالكامل</p>
+        </div>
+      </div>
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="ar">العربية</button>
+        <button type="button" class="lang-btn" data-lang="tr">Türkçe</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="privacy-banner" id="privacyBanner">
+      <span class="lock-dot" aria-hidden="true"></span>
+      <span id="privacyText">معالجة محلية 100% — لا يتم رفع ملفاتك إلى الإنترنت</span>
+    </div>
+
+    <section class="controls-bar">
+      <label for="profileSelect" id="profileLabel">معيار الفحص:</label>
+      <select id="profileSelect">
+        <option value="standard" id="optStandard">طباعة قياسية (300 DPI / نزف 3 مم)</option>
+        <option value="text" id="optTextBook">كتب نصية بالأبيض والأسود (200–300 DPI / RGB مقبول)</option>
+        <option value="picture" id="optPictureBook">كتب مصورة وأطفال (300 DPI / نزف 3 مم)</option>
+        <option value="large" id="optLarge">طباعة كبيرة / جرائد (150 DPI / نزف 3 مم)</option>
+        <option value="strict" id="optStrict">طباعة فاخرة صارمة (300 DPI / نزف 5 مم)</option>
+      </select>
+    </section>
+
+    <section id="dropZone" class="drop-zone" tabindex="0">
+      <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden />
+      <div class="drop-icon" aria-hidden="true">PDF</div>
+      <h2 id="dropTitle">اسحب ملف PDF وأفلته هنا، أو انقر لاختيار ملف</h2>
+      <p id="dropHint" class="muted">تتم قراءة الملف في ذاكرة المتصفح فقط دون أي تعديل على الملف الأصلي.</p>
+      <button type="button" id="selectFileBtn" class="btn-primary">اختيار ملف PDF</button>
+    </section>
+
+    <section id="loadingBox" class="loading-box hidden">
+      <div class="spinner"></div>
+      <span id="loadingText">جاري فحص الملف...</span>
+    </section>
+
+    <section id="reportSection" class="report-section hidden">
+      <div id="overallBanner" class="overall-banner">
+        <div class="overall-status-wrap">
+          <span id="overallBadge" class="status-badge"></span>
+          <strong id="overallText"></strong>
+        </div>
+        <div class="report-actions">
+          <button type="button" id="exportJsonBtn" class="btn-secondary">تصدير التقرير JSON</button>
+          <button type="button" id="printReportBtn" class="btn-secondary">طباعة / حفظ التقرير</button>
+          <button type="button" id="resetBtn" class="btn-outline">فحص ملف آخر</button>
+        </div>
+      </div>
+
+      <div id="summaryGrid" class="summary-grid"></div>
+
+      <div class="panel">
+        <h3 id="issuesTitle">تقرير الأخطاء والتحذيرات والخصائص غير المدعومة</h3>
+        <div id="issuesList"></div>
+      </div>
+
+      <div class="panel">
+        <h3 id="pagesTitle">تفاصيل الصفحات</h3>
+        <div class="table-wrap">
+          <table id="pagesTable"></table>
+        </div>
+      </div>
+
+      <div class="panel" id="fontsPanel">
+        <h3 id="fontsTitle">تفاصيل الخطوط</h3>
+        <div class="table-wrap">
+          <table id="fontsTable"></table>
+        </div>
+      </div>
+
+      <div class="panel" id="imagesPanel">
+        <h3 id="imagesTitle">تفاصيل الصور والدقة الفعلية</h3>
+        <div class="table-wrap">
+          <table id="imagesTable"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DEV-IMPORTMAP-START -->
+  <script type="importmap">
+    {
+      "imports": {
+        "pdfjs-dist/build/pdf.mjs": "/vendor/pdfjs/pdf.mjs",
+        "pdf-lib": "/vendor/pdf-lib/pdf-lib.esm.min.js"
+      }
+    }
+  </script>
+  <!-- DEV-IMPORTMAP-END -->
+  <!-- DEV-ENTRY-START -->
+  <script type="module" src="/app.js"></script>
+  <!-- DEV-ENTRY-END -->
+</body>
+</html>
