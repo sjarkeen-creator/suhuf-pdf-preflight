@@ -1,0 +1,61 @@
+Suhuf PDF Preflight — third-party dependency inventory
+
+Source: repository package-lock.json, blob 8de1a3bc591a01d97c801d23cf16c60de54648bb.
+This inventory records declared licenses, not a determination of which packages are embedded in the standalone HTML. Preserve upstream copyright and license texts when redistributing dependencies. Full upstream notices for the standalone bundle remain to be verified; this inventory is not a completed redistribution clearance.
+
+Package | Version | Declared license | Scope
+@esbuild/aix-ppc64 | 0.28.2 | MIT | build/development
+@esbuild/android-arm | 0.28.2 | MIT | build/development
+@esbuild/android-arm64 | 0.28.2 | MIT | build/development
+@esbuild/android-x64 | 0.28.2 | MIT | build/development
+@esbuild/darwin-arm64 | 0.28.2 | MIT | build/development
+@esbuild/darwin-x64 | 0.28.2 | MIT | build/development
+@esbuild/freebsd-arm64 | 0.28.2 | MIT | build/development
+@esbuild/freebsd-x64 | 0.28.2 | MIT | build/development
+@esbuild/linux-arm | 0.28.2 | MIT | build/development
+@esbuild/linux-arm64 | 0.28.2 | MIT | build/development
+@esbuild/linux-ia32 | 0.28.2 | MIT | build/development
+@esbuild/linux-loong64 | 0.28.2 | MIT | build/development
+@esbuild/linux-mips64el | 0.28.2 | MIT | build/development
+@esbuild/linux-ppc64 | 0.28.2 | MIT | build/development
+@esbuild/linux-riscv64 | 0.28.2 | MIT | build/development
+@esbuild/linux-s390x | 0.28.2 | MIT | build/development
+@esbuild/linux-x64 | 0.28.2 | MIT | build/development
+@esbuild/netbsd-arm64 | 0.28.2 | MIT | build/development
+@esbuild/netbsd-x64 | 0.28.2 | MIT | build/development
+@esbuild/openbsd-arm64 | 0.28.2 | MIT | build/development
+@esbuild/openbsd-x64 | 0.28.2 | MIT | build/development
+@esbuild/openharmony-arm64 | 0.28.2 | MIT | build/development
+@esbuild/sunos-x64 | 0.28.2 | MIT | build/development
+@esbuild/win32-arm64 | 0.28.2 | MIT | build/development
+@esbuild/win32-ia32 | 0.28.2 | MIT | build/development
+@esbuild/win32-x64 | 0.28.2 | MIT | build/development
+@napi-rs/canvas | 1.2.1 | MIT | runtime or optional
+@napi-rs/canvas-android-arm64 | 1.2.1 | MIT | runtime or optional
+@napi-rs/canvas-darwin-arm64 | 1.2.1 | MIT | runtime or optional
+@napi-rs/canvas-darwin-x64 | 1.2.1 | MIT | runtime or optional
+@napi-rs/canvas-linux-arm-gnueabihf | 1.2.1 | MIT | runtime or optional
+@napi-rs/canvas-linux-arm64-gnu | 1.2.1 | MIT | runtime or optional
+@napi-rs/canvas-linux-arm64-musl | 1.2.1 | MIT | runtime or optional
+@napi-rs/canvas-linux-riscv64-gnu | 1.2.1 | MIT | runtime or optional
+@napi-rs/canvas-linux-x64-gnu | 1.2.1 | MIT | runtime or optional
+@napi-rs/canvas-linux-x64-musl | 1.2.1 | MIT | runtime or optional
+@napi-rs/canvas-win32-arm64-msvc | 1.2.1 | MIT | runtime or optional
+@napi-rs/canvas-win32-x64-msvc | 1.2.1 | MIT | runtime or optional
+@pdf-lib/fontkit | 1.1.1 | MIT | runtime or optional
+@pdf-lib/standard-fonts | 1.0.0 | MIT | runtime or optional
+@pdf-lib/upng | 1.0.1 | MIT | runtime or optional
+esbuild | 0.28.2 | MIT | build/development
+pako | 1.0.11 | (MIT AND Zlib) | runtime or optional
+pdf-lib | 1.17.1 | MIT | runtime or optional
+pdfjs-dist | 6.5.438 | Apache-2.0 | runtime or optional
+tslib | 1.14.1 | 0BSD | runtime or optional
+
+Upstream sources:
+https://github.com/mozilla/pdf.js
+https://github.com/Hopding/pdf-lib
+https://github.com/Hopding/fontkit
+https://github.com/nodeca/pako
+https://github.com/microsoft/tslib
+https://github.com/Brooooooklyn/canvas
+https://github.com/evanw/esbuild
