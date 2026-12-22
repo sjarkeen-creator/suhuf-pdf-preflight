@@ -98,3 +98,7 @@ Baskı öncesi PDF dosyalarını kontrol eden ve olası sorunları bildiren ara�
 ## Screenshot
 
 ![suhuf-pdf-preflight interface](ChatGPT%20Image%20Dec%2022%2C%202026%2C%2008_11_13%20PM.png)
+
+## Standalone download
+
+[Download the existing standalone HTML build](https://raw.githubusercontent.com/sjarkeen-creator/suhuf-pdf-preflight/main/index.html) (save as `index.html` and open locally). No Node.js server is required for this build. The published build has not undergone a fresh browser regression test in this session.
