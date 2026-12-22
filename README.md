@@ -1,82 +1,88 @@
 # Suhuf PDF Preflight v1.1.0
 
-Experimental local PDF print-readiness checker by Suhuf Printing & Publishing. Checks page geometry, fonts, image resolution, color spaces and bleed. Install Node.js, run `npm install`, then `npm start` and open http://127.0.0.1:4173. For a standalone HTML build, run `npm run build:standalone`. Use locally only; this is not a production web server or a substitute for professional prepress approval. Private reference PDFs are excluded, so some regression tests may require unavailable fixtures. Contributions using synthetic test files are welcome.
+An experimental, local PDF print-readiness checker from **Suhuf Free Tools**, developed by Suhuf Printing & Publishing. Designed to inspect PDFs without uploading or modifying the original documents.
 
-License: Apache-2.0. Third-party libraries retain their licenses; Suhuf branding is not licensed for endorsement.
+## Getting started
 
-أداة مستقلة لفحص جاهزية ملفات PDF للطباعة ضمن **Suhuf Free Tools**، تعمل محلياً 100% دون رفع أي ملفات إلى الإنترنت ودون تعديل الملفات الأصلية.
+Install Node.js and run these commands from the repository root:
 
-## التسليم النهائي: ملف HTML واحد مستقل
-- **المسار**: `dist/SUHUF-PDF-Preflight.html` (يُبنى بالأمر `npm.cmd run build:standalone`).
-- يعمل بالنقر المزدوج عبر `file://` مباشرةً في Chrome أو Edge (بدون Node.js، بدون PowerShell، بدون سيرفر محلي).
-- كل شيء مضمّن داخل الملف الواحد: HTML + CSS + محرك الفحص + `pdfjs-dist` + `pdf-lib` + عامل pdf.js (`worker`) كـ Blob URL داخلي.
-- يعمل دون إنترنت تماماً (تم اختباره مع قطع الشبكة في المتصفح: صفر طلبات http/https) ولا يغادر أي ملف جهاز المستخدم.
-- سيرفر التطوير `npm.cmd start` ما زال متاحاً للتطوير فقط، ويستخدم نفس الشيفرة (`src/app.mjs`).
-
-## تحسينات الدقة الطباعية (v1.1.0)
-1. **الصور الفريدة مقابل مرات الظهور**: تُعرَّف الصورة الفريدة ببصمة محتوى (SHA-256 لبيانات البكسل + الأبعاد + فضاء اللون + عناصر فك الضغط) وتُدمج XObjects المختلفة المتطابقة المحتوى في صورة واحدة، مع تسجيل كل مرة ظهور (الصفحة، حجم الطباعة، الدقة، التمدد).
-2. **الدقة الفعلية من حجم الطباعة (CTM)**: تُحسب الدقة من سلسلة مصفوفات التحويل الكاملة `q/Q/cm/Do` بما في ذلك Form XObjects المتداخلة، وليس من أبعاد البكسل فقط. تُكتشف أيضاً الصور غير المتناسبة في التمدد الأفقي/العمودي.
-3. **تجميع الأخطاء المتكررة**: خطأ واحد لكل صورة فريدة مع كل الصفحات المتأثرة، وتُعرض الصفحات كنطاقات مضغوطة (مثل `5-7, 12, 100-102`) بدل سرد مئات الأرقام. الحقل `pages` (مصفوفة) و`pageRanges` (نص) متاحان في كل مشكلة وفي تقرير JSON.
-4. **ملفات تعريفية حسب نوع المطبوع** (`profileName` / `PRINT_PROFILES`):
-   - `text`: كتب نصية بالأبيض والأسود — حد الخطأ 200 DPI، التحذير 300 DPI، وRGB/الألوان تُعامل كملاحظة (`info`) لأنها تُحوَّل عادةً إلى تدرجات رمادية.
-   - `picture`: كتب مصورة وأطفال — 300 DPI، نزف 3 مم، CMYK.
-   - `standard`: طباعة قياسية — 150/300 DPI، نزف 3 مم، CMYK.
-   - `large`: طباعة كبيرة/جرائد — 100/150 DPI، نزف 3 مم.
-   - `strict`: طباعة فاخرة — 200/300 DPI، نزف 5 مم.
-5. **تصنيف دور الصورة**: الصور الأساسية (أكبر من 25 مم طباعياً وليست قناعاً) تخضع لحدود DPI كاملة، أما الصور الزخرفية الصغيرة والأقنعة (ImageMask) فتُسجَّل ملاحظة `IMAGE_DECORATIVE_QUALITY` (شدتها `info`، لا تؤثر على النتيجة الإجمالية ولا تُخفى من التقرير).
-6. **سياسة النزف الذكية (`bleedPolicy: 'auto' | 'always'`)**: يُحسب إطار المحتوى المرسوم فعلياً على الصفحة؛ فإذا لم تصل العناصر إلى حافة القص تُسجَّل ملاحظة `BLEED_NOT_REQUIRED` فقط وتكون حالة النزف `pass` حتى لو غابت `/TrimBox` و`/BleedBox`. إذا وصل المحتوى للحافة أو طُرحت `bleedPolicy: 'always'` يعود الفحص الصارم: `INSUFFICIENT_BLEED` خطأ، وغياب الصناديق تحذير. **تطابق `/TrimBox` مع `/BleedBox` ليس خطأً بحد ذاته**؛ الحكم يعتمد على هل يصل المحتوى المطبوع المرئي فعلاً إلى حافة القص.
-7. **شدة جديدة `info`**: ملاحظات لا تُحوِّل حالة الملف إلى تحذير أو خطأ ولا تزال ظاهرة في التقرير وJSON.
-8. **إصلاح رفض النزف الخاطئ (ملف الاختبار المرجعي)**: كان المفسّر السابق يقدّر عرض كل حرف بـ 0.5em بدل قراءة عرض الحرف الحقيقي من الخط (`Widths` / `W` / `DW`)، ويجمع نصوص `TJ` دون تقديم مصفوفة النص بين المقاطع، ويتجاهل تحجيم `Tm` عند `Td` و`TJ`؛ فبدت النصوص العربية العادية وكأنها تتجاوز حافة الصفحة (مثلاً الصفحة 80: `maxX ≈ 641pt` على صفحة عرضها `368.5pt`). الآن يُحسب إطار النص من عروض الحروف الفعلية مع تطبيق `Tm`/`Tlm`/`Td`/`TJ`/`Tz`/`Tc`/`Tw`/`Ts` بشكل صحيح، وتُطبَّق آلة الرسم:
-   - **التحويلات الهندسية**: `q/Q/cm/Do` وForm XObjects (بما فيها ترتيب `CTM × FormMatrix` الصحيح) والنصوص عبر `CTM × Tm`.
-   - **القص (Clipping)**: `W/W* ... n` تحصر المحتوى المرسوم في منطقة القص، ويُستبعد ما يقع خارج صفحة الوسائط/المنطقة المرئية.
-   - **العناصر غير المرئية**: نص `Tr 3` غير المرئي، والشفافية الصفرية (`ca`/`CA = 0` عبر `ExtGState gs`)، والتعبئة/التحديد الأبيض الخالص الخالي من الحبر (`DeviceGray/RGB/CMYK`)، والشفافية الصفرية للنصوص والمسارات والصور.
-   - **ملاحظة تحفّظية**: منطقة القص متعددة الأضلاع تُقرَّب بإطارها المستطيل المحيط، و`SMask`/الطبقات المخفية (OCG) غير مفحوصة؛ لذلك يبقى التقدير متحفظاً (لا يُسقط محتوى مطبوعاً حقيقياً).
-
-## المميزات المدعومة (Supported Checks)
-1. **سلامة الملف والحماية والتشفير**: التحقق من ترويسة `%PDF-`، اكتشاف الملفات الفارغة أو التالفة، واكتشاف التشفير بكلمة مرور أو قيود الصلاحيات.
-2. **عدد الصفحات والمقاسات والاتجاهات**: استخراج أبعاد كل صفحة بالمليمتر (`mm`) والنقاط (`pt`) مع مراعاة التدوير (`/Rotate`)، تحديد الاتجاه (عمودي/أفقي/مربع) والمقاس القياسي (A3, A4, A5, A6, B5, Letter, Legal, Tabloid, Custom).
-3. **اكتشاف اختلاف مقاسات الصفحات**: مقارنة مقاسات واتجاهات جميع الصفحات مع تنبيه بالصفحات المخالفة كنطاقات.
-4. **فحص الخطوط (Fonts)**: فحص الخطوط المضمنة بالكامل أو جزئياً (`FontFile` / `FontFile2` / `FontFile3`) واكتشاف الخطوط غير المضمنة مع أرقام الصفحات.
-5. **فحص دقة الصور الفعلية عند الطباعة (Effective DPI)**: تحليل مجرى محتوى الصفحة (مفسّر خاص في `src/pdf-content-parser.mjs`) لتتبع `q/Q/cm/Do` والنصوص والمسارات والصور المضمنة و Form XObjects المتداخلة.
-6. **اكتشاف أنظمة الألوان**: كشف `DeviceCMYK`، `DeviceRGB`، `DeviceGray`، `ICCBased`، والألوان الخاصة (`Separation` / `DeviceN`) من الصور ومجاري المحتوى، مع تقييم يختلف حسب `colorMode` (mono/cmyk).
-7. **فحص حدود القص والنزف الطباعي**: فحص وجود `/TrimBox` و`/BleedBox` صراحةً، حساب هوامش النزف من الجهات الأربع، وتحديد ما إذا كان المحتوى المطبوع المرئي يصل فعلاً إلى حافة القص (بعروض حروف حقيقية ومعالجة القص والتحويلات والعناصر غير المرئية).
-8. **واجهة ثلاثية اللغات**: العربية (RTL) والتركية (LTR) والإنجليزية (LTR)، مع تصدير تقرير JSON أو طباعة التقرير، وعرض جدول الصور لكل صورة فريدة مع الدور ومرات الظهور والصفحات كنطاقات.
-
-## الخصائص غير المدعومة (مميزة صراحة عن النتائج السليمة)
-- حساب إجمالي تغطية الحبر (Total Area Coverage / Ink Limit)
-- محاكاة الطباعة الفوقية (Overprint / Knockout)
-- فحص الخطوط الدقيقة جداً (Hairlines < 0.25pt)
-- فحص تسطيح الشفافية (Transparency Flattening)
-- فحص محتوى الملفات المحمية بكلمة مرور فتح أو التالفة (تُسجل كـ `غير مدعوم / Unsupported` وليس `سليم / Pass`).
-
-## المكتبات والتراخيص
-- `pdfjs-dist` (`6.5.438`) — Apache-2.0
-- `pdf-lib` (`1.17.1`) — MIT
-- `@pdf-lib/fontkit` (`1.1.1`) — MIT (لإنشاء ملفات الاختبار الاصطناعية فقط)
-- `esbuild` (`0.28.2`) — MIT (أداة بناء للملف المستقل فقط، devDependency)
-
-## تعليمات التشغيل (Runbook)
-### الملف المستقل (المستخدم النهائي)
-انقر نقراً مزدوجاً على: `dist\SUHUF-PDF-Preflight.html`
-
-### إعادة البناء
-```powershell
-cd suhuf-pdf-preflight
-npm.cmd install
-npm.cmd run build:standalone
+```sh
+npm install
+npm start
 ```
-### سيرفر التطوير
-```powershell
-cd suhuf-pdf-preflight
-npm.cmd start
-```
-ثم افتح المتصفح على: `http://127.0.0.1:4173`
 
-## تشغيل الاختبارات الآلية
-```powershell
-cd suhuf-pdf-preflight
-npm.cmd test                 # 23 اختباراً لمحرك الفحص (Node) منها اختبار انحدار لملف مرجعي غير مرفق
-npm.cmd run test:standalone  # اختبار المتصفح الحقيقي للملف المستقل عبر file:// (Chrome، شبكة مقطوعة)
-npm.cmd run test:all         # الكل: توليد + اختبار المحرك + البناء + اختبار المتصفح
+Open http://127.0.0.1:4173. The development server is intended for local use only.
+
+### Standalone offline build
+
+```sh
+npm run build:standalone
 ```
-ملفات PDF المرجعية الخاصة غير مرفقة بالإصدار العام. بعض اختبارات الانحدار تحتاج إليها، ولذلك قد لا تعمل جميع الاختبارات من نسخة عامة نظيفة. اختبار المتصفح يدعم أيضاً `--browser=edge` و`--headed`.
+
+Open `dist/SUHUF-PDF-Preflight.html` in Chrome or Edge. The generated HTML bundles the interface, analysis engine, PDF libraries and PDF.js worker. Once built, it is designed to run offline without Node.js or a local server.
+
+## Supported checks
+
+- PDF header, empty or damaged files, encryption and permission restrictions.
+- Page count, dimensions in millimeters and points, rotation, orientation and inconsistent page sizes.
+- Embedded and subset fonts, with page references for missing fonts.
+- Effective image resolution (DPI), including nested Form XObjects and transformations.
+- Color spaces: DeviceCMYK, DeviceRGB, DeviceGray, ICCBased, Separation and DeviceN.
+- TrimBox, BleedBox and bleed requirements based on visible printed content.
+- Arabic, Turkish and English interface; printable and JSON reports.
+
+## Analysis improvements in v1.1.0
+
+- Unique images are identified using content fingerprints, including SHA-256 of pixel data, dimensions, color space and decoding parameters. Repeated occurrences retain page, printed size, resolution and scaling information.
+- Effective DPI uses the full transformation chain, including nested forms, and detects disproportionate scaling.
+- Repeated findings are grouped by image with compact page ranges (`pages` and `pageRanges`).
+- Small decorative images and image masks are reported as informational findings (`IMAGE_DECORATIVE_QUALITY`).
+- Smart bleed analysis (`bleedPolicy: 'auto' | 'always'`) considers visible content near the trim edge. Identical TrimBox and BleedBox values are not inherently an error. When bleed is unnecessary, the engine reports `BLEED_NOT_REQUIRED`; insufficient required bleed is an error.
+- Text bounds use actual font widths and text positioning operators, including Tm, Tlm, Td, TJ, Tz, Tc, Tw and Ts. The engine also considers geometric transformations, clipping, invisible text, zero opacity and pure white content.
+- Polygonal clipping is approximated by its bounding rectangle. Soft masks and optional content groups are not fully analyzed.
+- Informational findings remain visible without changing the overall result to warning or error.
+
+### Print profiles
+
+| Profile | Error / warning DPI | Other settings |
+| --- | --- | --- |
+| text | 200 / 300 | Monochrome text books; RGB/color informational |
+| picture | 300 DPI target | 3 mm bleed, CMYK |
+| standard | 150 / 300 | 3 mm bleed, CMYK |
+| large | 100 / 150 | 3 mm bleed |
+| strict | 200 / 300 | 5 mm bleed |
+
+## Known limitations
+
+Total ink coverage, overprint/knockout simulation, very fine hairlines below 0.25 pt and transparency flattening are not supported. Contents of damaged or opening-password-protected PDFs may be unsupported rather than marked as passing.
+
+This is an experimental community release, not a substitute for professional prepress approval. Do not expose the development server publicly.
+
+## Tests
+
+```sh
+npm test
+npm run build:standalone
+npm run test:standalone
+```
+
+The fixture generator creates synthetic test PDFs. Private reference PDFs are deliberately excluded from this public repository, so some regression tests and diagnostic scripts may require unavailable fixtures. Browser tests support Chrome and options such as `--browser=edge` and `--headed`. The combined `npm run test:all` script currently uses Windows-specific npm.cmd commands.
+
+## Dependencies
+
+| Library | Declared version | License |
+| --- | --- | --- |
+| pdfjs-dist | 6.5.438 | Apache-2.0 |
+| pdf-lib | 1.17.1 | MIT |
+| @pdf-lib/fontkit | 1.1.1 | MIT |
+| esbuild | 0.28.2 | MIT |
+
+Fontkit is used for synthetic fixtures; esbuild is a development/build dependency.
+
+## Contributing
+
+Bug reports, reproducible synthetic test cases, translations and pull requests are welcome. Do not submit confidential manuscripts, customer files or copyrighted reference PDFs without permission.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE). Third-party libraries retain their respective licenses. Suhuf branding is not licensed for endorsement.
