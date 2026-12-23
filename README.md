@@ -1,5 +1,7 @@
 # Suhuf PDF Preflight v1.1.0
 
+**[Open the tool online | تشغيل الأداة مباشرة | Aracı çevrimiçi aç](https://sjarkeen-creator.github.io/suhuf-pdf-preflight/)**
+
 An experimental, local PDF print-readiness checker from **Suhuf Free Tools**, developed by Suhuf Printing & Publishing. Designed to inspect PDFs without uploading or modifying the original documents.
 
 ## Getting started
@@ -85,7 +87,7 @@ Bug reports, reproducible synthetic test cases, translations and pull requests a
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE). Third-party libraries retain their respective licenses. Suhuf branding is not licensed for endorsement.
+Apache-2.0. See [LICENSE](LICENSE). Third-party libraries retain their respective licenses; see [dependency inventory](THIRD_PARTY_NOTICES.txt). Full bundled notices remain pending. Suhuf branding is not licensed for endorsement.
 
 ## العربية
 
@@ -101,4 +103,4 @@ Baskı öncesi PDF dosyalarını kontrol eden ve olası sorunları bildiren ara�
 
 ## Standalone download
 
-[Download the existing standalone HTML build](https://raw.githubusercontent.com/sjarkeen-creator/suhuf-pdf-preflight/main/index.html) (save as `index.html` and open locally). No Node.js server is required for this build. The published build has not undergone a fresh browser regression test in this session.
+[Standalone HTML source](https://raw.githubusercontent.com/sjarkeen-creator/suhuf-pdf-preflight/main/index.html) (save as `index.html` and open locally). No Node.js server is required for this build. The published standalone build is experimental; browser regression verification remains pending.
